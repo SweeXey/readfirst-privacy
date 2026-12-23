@@ -20,7 +20,7 @@
 <body>
 <main>
   <h1>Privacy Policy</h1>
-  <p class="muted">ReadFirst · last updated: 11 December 2026 · <a href="politica-confidentialitate.html">Română</a></p>
+  <p class="muted">ReadFirst · last updated: 23 December 2026 · <a href="politica-confidentialitate.html">Română</a></p>
 
   <section>
     <h2>In short</h2>
@@ -47,19 +47,21 @@
       <tr><td>App rules and reading settings</td><td>On the phone; in the cloud only with “Account &amp; family”</td>
           <td>Blocking apps, remote management</td></tr>
       <tr><td>The app currently in the foreground (package name), read locally via “Usage access”</td>
-          <td>On the phone only, no history kept</td><td>Applying the rules (block / use minutes)</td></tr>
+          <td>On the phone only, no history kept. For apps with a daily limit, only today's time in that app is kept, and it is replaced the next day</td><td>Applying the rules (block / use minutes / daily limit)</td></tr>
       <tr><td>Parent PIN and recovery code (salted hashes only)</td><td>On the phone; if you set a new PIN for a child's phone from your own phone, only its salted hash goes through Cloud Firestore (Google)</td><td>Protecting the settings, resetting a forgotten PIN</td></tr>
       <tr><td>Parent's email</td><td>Firebase Authentication (Google)</td><td>Parent account, only if you use “Account &amp; family”</td></tr>
       <tr><td>An anonymous ID for the child's phone and the name the parent chooses for the child (a nickname is fine)</td>
           <td>Firebase (Google)</td><td>Linking phones in the same family</td></tr>
-      <tr><td>The list of apps with an icon on the child's phone (names only), minute balance, number of pages, 7-day report, titles and links of books sent by the parent</td>
-          <td>Cloud Firestore (Google)</td><td>The parent's remote management screens</td></tr>
+      <tr><td>The list of apps with an icon on the child's phone (names only), minute balance, bonus minutes given by the parent, number of pages, 7-day report, whether protection is on and how many times it was stopped, titles and links of books sent by the parent</td>
+          <td>Cloud Firestore (Google)</td><td>The parent's remote management screens and safety alerts</td></tr>
       <tr><td>Only if you subscribe to ReadFirst Premium: the Google Play purchase token and the subscription status (active or not, expiry date). No card or payment details: the payment is handled entirely by Google Play</td>
           <td>Google Play on the phone; if the phone is linked in “Account &amp; family”, the token and status also go through Cloud Firestore and Cloud Functions (Google), which check the subscription with Google Play</td><td>Turning on Premium on every phone in the family</td></tr>
     </table>
     <p class="muted">We don't collect location, contacts, photos, microphone or camera data beyond the features below.
       Optional reading aloud asks for microphone permission when the child first taps “Start reading”. The audio is processed by the phone's speech-recognition service (usually Google); the app only receives the recognized text, compares it with the sentence on the page and keeps neither audio nor text.
       QR scanning uses the Google Play services scanner; the app gets no camera access.</p>
+    <p class="muted">“Read to me” (optional): the text of the page is passed to the text-to-speech voice installed on the phone (usually Google's), which reads it aloud. ReadFirst uses only voices that work without internet, records nothing and sends the text nowhere else.</p>
+    <p class="muted">Backup (optional, parent mode only): the app writes books, reading progress, minutes and settings to a file, in the place the parent chooses. The file never reaches us and doesn't contain the PIN. If you save it to a cloud drive, that service's own policy applies.</p>
     <p class="muted">Scanning a paper book (optional, parent mode only): the pages are photographed with the Google Play services document scanner
       or chosen from the gallery with the system photo picker, so the app has no camera permission and sees only the pages you scan or pick.
       The text is recognized on the phone itself, by Google's ML Kit library built into the app. The photos are not sent to us or to anyone else,

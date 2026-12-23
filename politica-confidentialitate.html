@@ -21,7 +21,7 @@
 <body>
 <main>
   <h1>Politica de confidențialitate</h1>
-  <p class="muted">ReadFirst · ultima actualizare: 11 decembrie 2026 · <a href="privacy-policy.html">English</a></p>
+  <p class="muted">ReadFirst · ultima actualizare: 23 decembrie 2026 · <a href="privacy-policy.html">English</a></p>
 
   <section>
     <h2>Pe scurt</h2>
@@ -48,19 +48,21 @@
       <tr><td>Regulile pentru aplicații și setările de citit</td><td>Pe telefon; în cloud doar cu „Cont și familie”</td>
           <td>Blocarea aplicațiilor, controlul de la distanță</td></tr>
       <tr><td>Aplicația deschisă în prim-plan (numele pachetului), citită local prin „Acces la utilizare”</td>
-          <td>Doar pe telefon, nu se păstrează istoric</td><td>Aplicarea regulilor (blocare / consum de minute)</td></tr>
+          <td>Doar pe telefon, nu se păstrează istoric. La aplicațiile cu limită zilnică se ține doar timpul de azi din acea aplicație, înlocuit a doua zi</td><td>Aplicarea regulilor (blocare / consum de minute / limită zilnică)</td></tr>
       <tr><td>PIN-ul părintelui și codul de recuperare (doar ca hash cu sare)</td><td>Pe telefon; dacă pui un PIN nou pentru telefonul copilului de pe telefonul tău, doar hash-ul lui trece prin Cloud Firestore (Google)</td><td>Protejarea setărilor, resetarea unui PIN uitat</td></tr>
       <tr><td>Emailul părintelui</td><td>Firebase Authentication (Google)</td><td>Contul de părinte, doar dacă folosești „Cont și familie”</td></tr>
       <tr><td>Un identificator anonim al telefonului copilului și numele ales de părinte pentru copil (poate fi o poreclă)</td>
           <td>Firebase (Google)</td><td>Legarea telefoanelor din aceeași familie</td></tr>
-      <tr><td>Lista aplicațiilor cu iconiță de pe telefonul copilului (doar numele), soldul de minute, numărul de pagini, raportul pe 7 zile, titlurile și linkurile cărților trimise de părinte</td>
-          <td>Cloud Firestore (Google)</td><td>Ecranele de control de la distanță ale părintelui</td></tr>
+      <tr><td>Lista aplicațiilor cu iconiță de pe telefonul copilului (doar numele), soldul de minute, minutele bonus date de părinte, numărul de pagini, raportul pe 7 zile, dacă protecția e pornită și de câte ori a fost oprită, titlurile și linkurile cărților trimise de părinte</td>
+          <td>Cloud Firestore (Google)</td><td>Ecranele de control de la distanță și alertele de siguranță ale părintelui</td></tr>
       <tr><td>Doar dacă te abonezi la ReadFirst Premium: codul chitanței Google Play și starea abonamentului (activ sau nu, data expirării). Fără datele cardului: plata o face în întregime Google Play</td>
           <td>Google Play pe telefon; dacă telefonul e legat în „Cont și familie”, codul și starea trec și prin Cloud Firestore și Cloud Functions (Google), care verifică abonamentul la Google Play</td><td>Pornirea Premium pe toate telefoanele din familie</td></tr>
     </table>
     <p class="muted">Nu colectăm localizarea, contactele, fotografiile, microfonul sau camera în afara funcțiilor de mai jos.
       Cititul cu voce tare (opțional) cere permisiunea de microfon prima dată când copilul apasă „Încep să citesc”. Sunetul e prelucrat de serviciul de recunoaștere vocală al telefonului (de obicei Google); aplicația primește doar textul recunoscut, îl compară cu propoziția de pe pagină și nu păstrează nici sunetul, nici textul.
       Scanarea codului QR folosește scannerul Google Play Services, iar aplicația nu primește acces la cameră.</p>
+    <p class="muted">„Citește-mi” (opțional): textul paginii e dat vocii instalate pe telefon (de obicei cea de la Google), care îl citește cu voce tare. ReadFirst folosește doar voci care merg fără internet, nu înregistrează nimic și nu trimite textul în altă parte.</p>
+    <p class="muted">Copia de siguranță (opțional, doar în modul părinte): aplicația scrie cărțile, progresul, minutele și setările într-un fișier, în locul ales de părinte. Fișierul nu ajunge la noi și nu conține PIN-ul. Dacă îl salvezi într-un spațiu online, se aplică politica acelui serviciu.</p>
     <p class="muted">Scanarea unei cărți de hârtie (opțional, doar în modul părinte): paginile se fotografiază cu scanerul de documente din Google Play Services
       sau se aleg din galerie cu selectorul de fotografii al telefonului, deci aplicația nu are permisiunea de cameră și vede doar paginile scanate sau alese de tine.
       Textul este recunoscut chiar pe telefon, de biblioteca ML Kit de la Google inclusă în aplicație. Fotografiile nu ne sunt trimise nouă și nici altcuiva,
