@@ -42,8 +42,8 @@
     <h2>What data we use</h2>
     <table>
       <tr><th>Data</th><th>Where it's stored</th><th>Why</th></tr>
-      <tr><td>Imported or downloaded books, reading position, pages read, minutes earned and used</td>
-          <td>On the phone only</td><td>Core features (reading, screen-time credit, report)</td></tr>
+      <tr><td>Imported or downloaded books, reading position, pages read, minutes earned and used, reading time and question results per day, due dates and rewards set by the parent</td>
+          <td>On the phone; a summary also goes to the cloud only with “Account &amp; family” (see below)</td><td>Core features (reading, screen-time credit, progress, goals)</td></tr>
       <tr><td>App rules and reading settings</td><td>On the phone; in the cloud only with “Account &amp; family”</td>
           <td>Blocking apps, remote management</td></tr>
       <tr><td>The app currently in the foreground (package name), read locally via “Usage access”</td>
@@ -52,8 +52,12 @@
       <tr><td>Parent's email</td><td>Firebase Authentication (Google)</td><td>Parent account, only if you use “Account &amp; family”</td></tr>
       <tr><td>An anonymous ID for the child's phone and the name the parent chooses for the child (a nickname is fine)</td>
           <td>Firebase (Google)</td><td>Linking phones in the same family</td></tr>
-      <tr><td>The list of apps with an icon on the child's phone (names only), minute balance, bonus minutes given by the parent, number of pages, 7-day report, whether protection is on and how many times it was stopped, titles and links of books sent by the parent</td>
+      <tr><td>The list of apps with an icon on the child's phone (names only), minute balance, bonus minutes given by the parent, number of pages, progress report (last 7 days and last 6 months: pages, days, words, reading time, right answers), books with a due date, family rewards, whether protection is on and how many times it was stopped, titles and links of books sent by the parent. With Premium, also the titles of the books on the child's phone, so the parent can pick one for a due date</td>
           <td>Cloud Firestore (Google)</td><td>The parent's remote management screens and safety alerts</td></tr>
+      <tr><td>Only with Premium and linked phones, when the child taps “Ask for more time”: the name of the app that ran out of minutes, the time of the request and the parent's answer. Each new request replaces the previous one</td>
+          <td>Cloud Firestore and Cloud Functions (Google)</td><td>Asking the parent for more minutes</td></tr>
+      <tr><td>The notification address (Firebase Cloud Messaging token) of the parent's phone. The child's phone doesn't register for notifications</td>
+          <td>Firebase Cloud Messaging and Cloud Firestore (Google); removed when the parent signs out</td><td>Delivering the child's request to the parent right away</td></tr>
       <tr><td>Only if you subscribe to ReadFirst Premium: the Google Play purchase token and the subscription status (active or not, expiry date). No card or payment details: the payment is handled entirely by Google Play</td>
           <td>Google Play on the phone; if the phone is linked in “Account &amp; family”, the token and status also go through Cloud Firestore and Cloud Functions (Google), which check the subscription with Google Play</td><td>Turning on Premium on every phone in the family</td></tr>
     </table>
@@ -61,7 +65,8 @@
       Optional reading aloud asks for microphone permission when the child first taps “Start reading”. The audio is processed by the phone's speech-recognition service (usually Google); the app only receives the recognized text, compares it with the sentence on the page and keeps neither audio nor text.
       QR scanning uses the Google Play services scanner; the app gets no camera access.</p>
     <p class="muted">“Read to me” (optional): the text of the page is passed to the text-to-speech voice installed on the phone (usually Google's), which reads it aloud. ReadFirst uses only voices that work without internet, records nothing and sends the text nowhere else.</p>
-    <p class="muted">Backup (optional, parent mode only): the app writes books, reading progress, minutes and settings to a file, in the place the parent chooses. The file never reaches us and doesn't contain the PIN. If you save it to a cloud drive, that service's own policy applies.</p>
+    <p class="muted">Tapping a word to translate it (optional, turned on by the parent): the translation is made on the phone itself, by Google's ML Kit library. Neither the word nor the text of the book is sent anywhere. Each language is downloaded once from Google, on Wi-Fi.</p>
+    <p class="muted">Backup (optional, parent mode only): the app writes books, reading progress, minutes, due dates, rewards and settings to a file, in the place the parent chooses. The file never reaches us and doesn't contain the PIN. If you save it to a cloud drive, that service's own policy applies.</p>
     <p class="muted">Scanning a paper book (optional, parent mode only): the pages are photographed with the Google Play services document scanner
       or chosen from the gallery with the system photo picker, so the app has no camera permission and sees only the pages you scan or pick.
       The text is recognized on the phone itself, by Google's ML Kit library built into the app. The photos are not sent to us or to anyone else,
@@ -72,12 +77,12 @@
 
   <section>
     <h2>Who we share data with</h2>
-    <p>Nobody, except our infrastructure provider Google Firebase (Authentication, Cloud Firestore, Cloud Functions), which processes data on our behalf.
+    <p>Nobody, except our infrastructure provider Google Firebase (Authentication, Cloud Firestore, Cloud Functions, Cloud Messaging), which processes data on our behalf.
       Subscription payments are processed by Google Play, under Google's terms and privacy policy; we never see card details.
       Book searches are sent to Project Gutenberg (gutenberg.org, with Gutendex as a backup) and to Romanian Wikisource (ro.wikisource.org, run by the Wikimedia Foundation).
       Books are downloaded from gutenberg.org or, when it is unavailable, from the Project Gutenberg servers gutenberg.pglaf.org and aleph.pglaf.org (book covers also come from gutenberg.pglaf.org); Wikisource books are downloaded from ro.wikisource.org or, as a backup, from the Wikisource export tool (ws-export.wmcloud.org).
       These requests contain only the search text or the title of the book, never data about the child; like any website, these services see the phone's IP address.
-      Google's ML Kit library, used for scanning paper books, may send Google technical usage statistics (such as performance and device model), but never the photos or the recognized text.</p>
+      Google's ML Kit library, used for scanning paper books and translating words, may send Google technical usage statistics (such as performance and device model), but never the photos, the recognized text or the translated text.</p>
   </section>
 
   <section>
@@ -93,7 +98,7 @@
   <section>
     <h2>Children</h2>
     <p>The app is installed and set up by a parent or guardian, who gives consent the first time the app is opened.
-      Children don't create accounts, see no ads, can't buy anything and can't communicate with other people through the app.
+      Children don't create accounts, see no ads, can't buy anything and can't communicate with other people through the app. The only message a child can send is the “Ask for more time” button, and it goes only to the parent.
       The ReadFirst Premium subscription can only be bought by the parent, in parent mode (behind the PIN), through Google Play.
       Children's data is used only so the parent can follow their reading and set the rules.</p>
   </section>

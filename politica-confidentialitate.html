@@ -43,8 +43,8 @@
     <h2>Ce date folosim</h2>
     <table>
       <tr><th>Date</th><th>Unde stau</th><th>De ce</th></tr>
-      <tr><td>Cărțile importate sau descărcate, pagina la care s-a ajuns, paginile citite, minutele câștigate și consumate</td>
-          <td>Doar pe telefon</td><td>Funcționarea aplicației (citit, credit de timp, raport)</td></tr>
+      <tr><td>Cărțile importate sau descărcate, pagina la care s-a ajuns, paginile citite, minutele câștigate și consumate, timpul de citit și rezultatele la întrebări pe zile, termenele și recompensele puse de părinte</td>
+          <td>Pe telefon; un rezumat ajunge și în cloud doar cu „Cont și familie” (vezi mai jos)</td><td>Funcționarea aplicației (citit, credit de timp, progres, termene)</td></tr>
       <tr><td>Regulile pentru aplicații și setările de citit</td><td>Pe telefon; în cloud doar cu „Cont și familie”</td>
           <td>Blocarea aplicațiilor, controlul de la distanță</td></tr>
       <tr><td>Aplicația deschisă în prim-plan (numele pachetului), citită local prin „Acces la utilizare”</td>
@@ -53,8 +53,12 @@
       <tr><td>Emailul părintelui</td><td>Firebase Authentication (Google)</td><td>Contul de părinte, doar dacă folosești „Cont și familie”</td></tr>
       <tr><td>Un identificator anonim al telefonului copilului și numele ales de părinte pentru copil (poate fi o poreclă)</td>
           <td>Firebase (Google)</td><td>Legarea telefoanelor din aceeași familie</td></tr>
-      <tr><td>Lista aplicațiilor cu iconiță de pe telefonul copilului (doar numele), soldul de minute, minutele bonus date de părinte, numărul de pagini, raportul pe 7 zile, dacă protecția e pornită și de câte ori a fost oprită, titlurile și linkurile cărților trimise de părinte</td>
+      <tr><td>Lista aplicațiilor cu iconiță de pe telefonul copilului (doar numele), soldul de minute, minutele bonus date de părinte, numărul de pagini, raportul de progres (ultimele 7 zile și ultimele 6 luni: pagini, zile, cuvinte, timp de citit, răspunsuri corecte), cărțile cu termen, recompensele de familie, dacă protecția e pornită și de câte ori a fost oprită, titlurile și linkurile cărților trimise de părinte. Cu Premium, și titlurile cărților de pe telefonul copilului, ca părintele să poată alege una cu termen</td>
           <td>Cloud Firestore (Google)</td><td>Ecranele de control de la distanță și alertele de siguranță ale părintelui</td></tr>
+      <tr><td>Doar cu Premium și cu telefoanele legate, când copilul apasă „Cere mai mult timp”: numele aplicației la care s-au terminat minutele, ora cererii și răspunsul părintelui. Fiecare cerere nouă o înlocuiește pe cea dinainte</td>
+          <td>Cloud Firestore și Cloud Functions (Google)</td><td>Cererea de minute către părinte</td></tr>
+      <tr><td>Adresa pentru notificări (codul Firebase Cloud Messaging) a telefonului părintelui. Telefonul copilului nu se înregistrează pentru notificări</td>
+          <td>Firebase Cloud Messaging și Cloud Firestore (Google); se șterge când părintele iese din cont</td><td>Cererea copilului ajunge imediat la părinte</td></tr>
       <tr><td>Doar dacă te abonezi la ReadFirst Premium: codul chitanței Google Play și starea abonamentului (activ sau nu, data expirării). Fără datele cardului: plata o face în întregime Google Play</td>
           <td>Google Play pe telefon; dacă telefonul e legat în „Cont și familie”, codul și starea trec și prin Cloud Firestore și Cloud Functions (Google), care verifică abonamentul la Google Play</td><td>Pornirea Premium pe toate telefoanele din familie</td></tr>
     </table>
@@ -62,7 +66,8 @@
       Cititul cu voce tare (opțional) cere permisiunea de microfon prima dată când copilul apasă „Încep să citesc”. Sunetul e prelucrat de serviciul de recunoaștere vocală al telefonului (de obicei Google); aplicația primește doar textul recunoscut, îl compară cu propoziția de pe pagină și nu păstrează nici sunetul, nici textul.
       Scanarea codului QR folosește scannerul Google Play Services, iar aplicația nu primește acces la cameră.</p>
     <p class="muted">„Citește-mi” (opțional): textul paginii e dat vocii instalate pe telefon (de obicei cea de la Google), care îl citește cu voce tare. ReadFirst folosește doar voci care merg fără internet, nu înregistrează nimic și nu trimite textul în altă parte.</p>
-    <p class="muted">Copia de siguranță (opțional, doar în modul părinte): aplicația scrie cărțile, progresul, minutele și setările într-un fișier, în locul ales de părinte. Fișierul nu ajunge la noi și nu conține PIN-ul. Dacă îl salvezi într-un spațiu online, se aplică politica acelui serviciu.</p>
+    <p class="muted">Traducerea unui cuvânt atins (opțional, pornită de părinte): se face chiar pe telefon, cu biblioteca ML Kit de la Google. Nici cuvântul, nici textul cărții nu sunt trimise nicăieri. Fiecare limbă se descarcă o dată de la Google, pe Wi-Fi.</p>
+    <p class="muted">Copia de siguranță (opțional, doar în modul părinte): aplicația scrie cărțile, progresul, minutele, termenele, recompensele și setările într-un fișier, în locul ales de părinte. Fișierul nu ajunge la noi și nu conține PIN-ul. Dacă îl salvezi într-un spațiu online, se aplică politica acelui serviciu.</p>
     <p class="muted">Scanarea unei cărți de hârtie (opțional, doar în modul părinte): paginile se fotografiază cu scanerul de documente din Google Play Services
       sau se aleg din galerie cu selectorul de fotografii al telefonului, deci aplicația nu are permisiunea de cameră și vede doar paginile scanate sau alese de tine.
       Textul este recunoscut chiar pe telefon, de biblioteca ML Kit de la Google inclusă în aplicație. Fotografiile nu ne sunt trimise nouă și nici altcuiva,
@@ -73,12 +78,12 @@
 
   <section>
     <h2>Cu cine partajăm</h2>
-    <p>Cu nimeni, în afară de furnizorul de infrastructură Google Firebase (Authentication, Cloud Firestore, Cloud Functions), care prelucrează datele în numele nostru.
+    <p>Cu nimeni, în afară de furnizorul de infrastructură Google Firebase (Authentication, Cloud Firestore, Cloud Functions, Cloud Messaging), care prelucrează datele în numele nostru.
       Plățile pentru abonament le procesează Google Play, după termenii și politica de confidențialitate Google; noi nu vedem niciodată datele cardului.
       Căutările de cărți se trimit către Project Gutenberg (gutenberg.org, cu Gutendex ca rezervă) și către Wikisource în română (ro.wikisource.org, administrat de Fundația Wikimedia).
       Cărțile se descarcă de pe gutenberg.org sau, când acesta nu răspunde, de pe serverele Project Gutenberg gutenberg.pglaf.org și aleph.pglaf.org (de acolo vin și copertele); cărțile de pe Wikisource se descarcă de pe ro.wikisource.org sau, ca rezervă, de la unealta de export Wikisource (ws-export.wmcloud.org).
       Aceste cereri conțin doar textul căutat sau titlul cărții, fără date despre copil; ca orice site, aceste servicii văd adresa IP a telefonului.
-      Biblioteca ML Kit de la Google, folosită la scanarea cărților de hârtie, poate trimite către Google statistici tehnice de utilizare (de exemplu performanța și modelul telefonului), dar niciodată fotografiile sau textul recunoscut.</p>
+      Biblioteca ML Kit de la Google, folosită la scanarea cărților de hârtie și la traducerea cuvintelor, poate trimite către Google statistici tehnice de utilizare (de exemplu performanța și modelul telefonului), dar niciodată fotografiile, textul recunoscut sau textul tradus.</p>
   </section>
 
   <section>
@@ -94,7 +99,7 @@
   <section>
     <h2>Copiii</h2>
     <p>Aplicația este instalată și configurată de părinte sau tutore, care își dă acordul la prima pornire.
-      Copilul nu creează cont, nu vede reclame, nu poate cumpăra nimic și nu comunică cu alte persoane prin aplicație.
+      Copilul nu creează cont, nu vede reclame, nu poate cumpăra nimic și nu comunică cu alte persoane prin aplicație. Singurul mesaj pe care îl poate trimite e butonul „Cere mai mult timp”, care ajunge doar la părinte.
       Abonamentul ReadFirst Premium îl poate cumpăra doar părintele, din modul părinte (după PIN), prin Google Play.
       Datele copilului sunt folosite doar ca părintele să vadă progresul la citit și să stabilească regulile.</p>
   </section>
