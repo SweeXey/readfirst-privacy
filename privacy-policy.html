@@ -69,7 +69,7 @@
     <p class="muted">Backup (optional, parent mode only): the app writes books, reading progress, minutes, due dates, rewards and settings to a file, in the place the parent chooses. The file never reaches us and doesn't contain the PIN. If you save it to a cloud drive, that service's own policy applies.</p>
     <p class="muted">Scanning a paper book (optional, parent mode only): the pages are photographed with the Google Play services document scanner
       or chosen from the gallery with the system photo picker, so the app has no camera permission and sees only the pages you scan or pick.
-      The text is recognized on the phone itself, by Google's ML Kit library built into the app. The photos are not sent to us or to anyone else,
+      The text is recognized on the phone itself, by Google's ML Kit text recognition, which is part of Google Play services (Google Play services downloads it once). The photos are not sent to us or to anyone else,
       The recognized text becomes a book in the library. A smaller copy of each page photo is kept next to the book, in the app's own storage on this phone only,
       so the original page (layout, pictures, exponents) can be shown while reading; it is never sent to us or anyone else and is deleted with the book.
       The scanner's temporary files are deleted right away (photos you picked stay in your own gallery).</p>
